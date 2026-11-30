@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${assignment.title})}"></head>
+<body>
+<header th:replace="~{fragments :: navigation}"></header>
+<main class="container narrow">
+    <a th:href="@{/learn/lessons/{id}(id=${assignment.lessonId})}">Back to lesson</a>
+    <h1 th:text="${assignment.title}"></h1>
+    <p th:replace="~{fragments :: notice}"></p>
+    <p class="prose" th:text="${assignment.description}"></p>
+    <p class="meta" th:text="${'Due ' + assignment.dueDate + ' · ' + assignment.maxScore + ' points'}"></p>
+    <section class="card" th:if="${submission != null}">
+        <h2>Your solution</h2>
+        <p class="prose" th:text="${submission.content}"></p>
+        <p th:if="${submission.score == null}">Awaiting a grade</p>
+        <p th:if="${submission.score != null}" th:text="${submission.score + ' / ' + submission.maxScore}"></p>
+        <p th:if="${submission.feedback != null}" th:text="${submission.feedback}"></p>
+    </section>
+    <form class="card form" th:if="${viewer.role.name() == 'STUDENT' and submission == null}"
+          th:action="@{/learn/assignments/{id}/submit(id=${assignment.id})}" method="post">
+        <label>Your solution <textarea name="content" maxlength="10000" rows="6" required></textarea></label>
+        <button>Submit solution</button>
+    </form>
+</main>
+</body>
+</html>

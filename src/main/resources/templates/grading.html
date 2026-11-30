@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Grade submissions')}"></head>
+<body>
+<header th:replace="~{fragments :: navigation}"></header>
+<main class="container narrow">
+    <a th:href="@{/courses/{id}(id=${course.id})}" th:text="${course.title}"></a>
+    <h1>Grade submissions</h1>
+    <p th:replace="~{fragments :: notice}"></p>
+    <p th:if="${submissions.isEmpty()}">No submissions yet.</p>
+    <article class="card" th:each="item : ${submissions}">
+        <h2 th:text="${item.studentName}"></h2>
+        <p class="meta" th:text="${'Assignment #' + item.assignmentId + ' · ' + item.submittedAt}"></p>
+        <p class="prose" th:text="${item.content}"></p>
+        <form class="form" th:action="@{/teach/courses/{id}/submissions/{submission}/grade(id=${course.id},submission=${item.id})}" method="post">
+            <label>Score <input name="score" type="number" min="0" th:max="${item.maxScore}" th:value="${item.score}" required></label>
+            <label>Feedback <textarea name="feedback" rows="3" maxlength="3000" th:text="${item.feedback}"></textarea></label>
+            <button>Save grade</button>
+        </form>
+    </article>
+</main>
+</body>
+</html>

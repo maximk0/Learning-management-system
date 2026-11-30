@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+<header th:replace="~{fragments :: navigation}"></header>
+<main class="container">
+    <h1>Dashboard</h1>
+    <section th:if="${courses != null}">
+        <h2>Your courses</h2>
+        <p th:if="${courses.isEmpty()}">You have no courses yet.</p>
+        <ul class="items">
+            <li th:each="course : ${courses}">
+                <a th:href="@{/courses/{id}(id=${course.id})}" th:text="${course.title}"></a>
+                <a th:href="@{/teach/courses/{id}/submissions(id=${course.id})}">Grade submissions</a>
+            </li>
+        </ul>
+    </section>
+    <div th:if="${enrollments != null}">
+        <section>
+            <h2>Your courses</h2>
+            <p th:if="${enrollments.isEmpty()}">You are not enrolled in a course.</p>
+            <ul class="items">
+                <li th:each="record : ${enrollments}">
+                    <a th:href="@{/courses/{id}(id=${record.courseId})}" th:text="${record.courseTitle}"></a>
+                </li>
+            </ul>
+        </section>
+        <section>
+            <h2>Assignment results</h2>
+            <p th:if="${submissions.isEmpty()}">No submissions yet.</p>
+            <ul class="items">
+                <li th:each="item : ${submissions}">
+                    <p th:text="${'Assignment #' + item.assignmentId + ' · ' + item.submittedAt}"></p>
+                    <strong th:text="${item.score == null ? 'Awaiting a grade' : item.score + ' / ' + item.maxScore}"></strong>
+                    <p class="prose" th:text="${item.feedback}"></p>
+                </li>
+            </ul>
+        </section>
+        <section>
+            <h2>Quiz results</h2>
+            <p th:if="${results.isEmpty()}">No quiz attempts yet.</p>
+            <ul class="items">
+                <li th:each="result : ${results}">
+                    <a th:href="@{/learn/attempts/{id}(id=${result.id})}" th:text="${'Quiz #' + result.quizId + ' · ' + result.status}"></a>
+                </li>
+            </ul>
+        </section>
+    </div>
+    <p th:if="${viewer.role.name() == 'ADMIN'}"><a th:href="@{/swagger-ui.html}">Open the administration API</a></p>
+</main>
+</body>
+</html>

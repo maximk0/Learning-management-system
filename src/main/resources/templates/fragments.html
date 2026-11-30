@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title + ' · LMS'}">Learning management system</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<header th:fragment="navigation">
+    <nav class="container">
+        <a class="brand" th:href="@{/}">LMS</a>
+        <a th:href="@{/}">Catalog</a>
+        <a th:if="${viewer != null}" th:href="@{/dashboard}">Dashboard</a>
+        <a class="right" th:if="${viewer == null}" th:href="@{/login}">Sign in</a>
+        <form class="right" th:if="${viewer != null}" th:action="@{/logout}" method="post">
+            <button class="quiet">Sign out</button>
+        </form>
+    </nav>
+</header>
+<p th:fragment="notice" th:if="${notice != null}" class="notice" role="status" th:text="${notice}"></p>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${work.quiz != null ? work.quiz.title : 'Quiz result'})}"></head>
+<body>
+<header th:replace="~{fragments :: navigation}"></header>
+<main class="container narrow">
+    <h1 th:text="${work.quiz != null ? work.quiz.title : 'Quiz result'}"></h1>
+    <p th:replace="~{fragments :: notice}"></p>
+    <p th:if="${work.attempt.status.name() == 'COMPLETED'}"
+       th:text="${work.attempt.score + ' / ' + work.attempt.maxScore + ' points'}"></p>
+    <p th:if="${work.attempt.status.name() == 'EXPIRED'}">The attempt expired.</p>
+    <form th:if="${work.quiz != null}" th:action="@{/learn/attempts/{id}/submit(id=${work.attempt.id})}" method="post" class="form">
+        <p th:text="${'Deadline: ' + work.attempt.deadlineAt}"></p>
+        <fieldset class="card" th:each="question : ${work.quiz.questions}">
+            <legend th:text="${question.text}"></legend>
+            <p class="meta" th:text="${question.type.name() == 'SINGLE_CHOICE' ? 'Choose one' : 'Select all that apply'}"></p>
+            <label class="option" th:each="option : ${question.options}">
+                <input th:type="${question.type.name() == 'SINGLE_CHOICE' ? 'radio' : 'checkbox'}"
+                       th:name="${'answer_' + question.id}" th:value="${option.id}">
+                <span th:text="${option.text}"></span>
+            </label>
+        </fieldset>
+        <button>Submit answers</button>
+    </form>
+</main>
+</body>
+</html>

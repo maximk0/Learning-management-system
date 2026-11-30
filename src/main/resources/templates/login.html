@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Sign in')}"></head>
+<body>
+<header th:replace="~{fragments :: navigation}"></header>
+<main class="container narrow">
+    <h1>Sign in</h1>
+    <p th:replace="~{fragments :: notice}"></p>
+    <p class="error" role="alert" th:if="${param.error}">The email or password is incorrect, or the account is inactive.</p>
+    <form th:action="@{/login}" method="post" class="card form">
+        <label>Email <input type="email" name="username" autocomplete="username" required></label>
+        <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+        <button>Sign in</button>
+    </form>
+    <p><a th:href="@{/register}">Create a student account</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.git
+.github
+.idea
+.local
+target
+.env*
+*.log
+AGENTS.md
+scripts
+README.md
