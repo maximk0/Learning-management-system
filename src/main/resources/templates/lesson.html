@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${lesson.title})}"></head>
+<body>
+<header th:replace="~{fragments :: navigation}"></header>
+<main class="container narrow">
+    <a th:href="@{/courses/{id}(id=${courseId})}">Back to course</a>
+    <h1 th:text="${lesson.title}"></h1>
+    <p th:replace="~{fragments :: notice}"></p>
+    <article class="prose" th:text="${lesson.content}"></article>
+    <p th:if="${lesson.videoUrl}" th:text="${lesson.videoUrl}"></p>
+    <form class="actions" th:if="${viewer.role.name() == 'STUDENT'}" th:action="@{/learn/lessons/{id}/complete(id=${lesson.id})}" method="post">
+        <button>Mark complete</button>
+    </form>
+    <h2>Assignments</h2>
+    <p th:if="${assignments.isEmpty()}">No assignments for this lesson.</p>
+    <ul class="items">
+        <li th:each="assignment : ${assignments}">
+            <a th:href="@{/learn/assignments/{id}(id=${assignment.id})}" th:text="${assignment.title}"></a>
+        </li>
+    </ul>
+</main>
+</body>
+</html>

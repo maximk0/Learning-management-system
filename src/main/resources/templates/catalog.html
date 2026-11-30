@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Course catalog')}"></head>
+<body>
+<header th:replace="~{fragments :: navigation}"></header>
+<main class="container">
+    <h1>Course catalog</h1>
+    <form class="search" th:action="@{/}" method="get">
+        <label for="search">Search courses</label>
+        <div class="row">
+            <input id="search" name="search" maxlength="160" th:value="${search}">
+            <button>Search</button>
+        </div>
+    </form>
+    <p th:if="${courses.content.isEmpty()}">No courses were found.</p>
+    <ul class="cards">
+        <li th:each="course : ${courses.content}" class="card">
+            <p class="meta" th:text="${course.category.name + ' · ' + course.duration + ' days'}"></p>
+            <h2><a th:href="@{/courses/{id}(id=${course.id})}" th:text="${course.title}"></a></h2>
+            <p class="description" th:text="${course.description}"></p>
+            <p class="meta" th:text="${course.teacher.name}"></p>
+            <span class="status" th:unless="${course.status.name() == 'PUBLISHED'}" th:text="${course.status}"></span>
+        </li>
+    </ul>
+    <div class="pager" th:if="${courses.totalPages > 1}">
+        <a th:if="${courses.page > 0}" th:href="@{/(search=${search},page=${courses.page - 1})}">Previous</a>
+        <span th:text="${'Page ' + (courses.page + 1) + ' of ' + courses.totalPages}"></span>
+        <a th:if="${courses.page + 1 < courses.totalPages}" th:href="@{/(search=${search},page=${courses.page + 1})}">Next</a>
+    </div>
+</main>
+</body>
+</html>

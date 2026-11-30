@@ -1,0 +1,3 @@
+lms:
+  demo:
+    password: ${DEMO_PASSWORD}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Module quiz')}"></head>
+<body>
+<header th:replace="~{fragments :: navigation}"></header>
+<main class="container narrow">
+    <a th:href="@{/courses/{id}(id=${module.courseId})}">Back to course</a>
+    <h1 th:text="${quiz != null ? quiz.title : 'Module quiz'}"></h1>
+    <p th:if="${quiz == null}">There is no published quiz for this module.</p>
+    <section th:if="${quiz != null}">
+        <p th:text="${quiz.timeLimit + ' minutes · one attempt'}"></p>
+        <form th:if="${viewer.role.name() == 'STUDENT'}" th:action="@{/learn/quizzes/{id}/start(id=${quiz.id})}" method="post">
+            <button>Open attempt</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

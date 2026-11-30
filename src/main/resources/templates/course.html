@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${course.title})}"></head>
+<body>
+<header th:replace="~{fragments :: navigation}"></header>
+<main class="container">
+    <p class="meta" th:text="${course.category.name + ' · ' + course.teacher.name}"></p>
+    <h1 th:text="${course.title}"></h1>
+    <p class="prose" th:text="${course.description}"></p>
+    <p class="meta" th:text="${'Starts ' + course.startDate + ' · ' + course.duration + ' days · ' + course.status}"></p>
+    <div class="row" th:unless="${course.tags.isEmpty()}">
+        <span class="tag" th:each="tag : ${course.tags}" th:text="${tag.name}"></span>
+    </div>
+    <p th:replace="~{fragments :: notice}"></p>
+    <div class="actions" th:if="${viewer != null and viewer.role.name() == 'STUDENT'}">
+        <form th:if="${enrollmentOpen and !active}" th:action="@{/courses/{id}/enroll(id=${course.id})}" method="post">
+            <button>Enroll</button>
+        </form>
+        <form th:if="${active}" th:action="@{/courses/{id}/cancel(id=${course.id})}" method="post">
+            <button class="quiet">Cancel enrollment</button>
+        </form>
+        <p th:if="${progress != null}">
+            <strong th:text="${progress.completedLessons + ' / ' + progress.totalLessons}"></strong> lessons completed
+        </p>
+    </div>
+    <p th:if="${viewer == null and enrollmentOpen}"><a th:href="@{/login}">Sign in to enroll</a></p>
+    <p th:if="${canGrade}"><a th:href="@{/teach/courses/{id}/submissions(id=${course.id})}">Grade student submissions</a></p>
+    <section th:if="${structure != null}">
+        <h2>Course content</h2>
+        <p th:if="${structure.modules.isEmpty()}">This course has no modules yet.</p>
+        <article class="card" th:each="module : ${structure.modules}">
+            <h3 th:text="${module.title}"></h3>
+            <p th:text="${module.description}"></p>
+            <ul class="items">
+                <li th:each="lesson : ${module.lessons}">
+                    <a th:href="@{/learn/lessons/{id}(id=${lesson.id})}" th:text="${lesson.title}"></a>
+                </li>
+                <li><a th:href="@{/learn/modules/{id}/quiz(id=${module.id})}">Module quiz</a></li>
+            </ul>
+        </article>
+    </section>
+    <section>
+        <h2>Schedule</h2>
+        <p th:if="${sessions.isEmpty()}">No sessions scheduled.</p>
+        <ul class="items">
+            <li th:each="scheduledSession : ${sessions}">
+                <strong th:text="${scheduledSession.title}"></strong>
+                <p class="meta" th:text="${scheduledSession.startsAt + ' to ' + scheduledSession.endsAt}"></p>
+                <p th:if="${scheduledSession.location}" th:text="${scheduledSession.location}"></p>
+                <p th:if="${scheduledSession.meetingUrl}" th:text="${scheduledSession.meetingUrl}"></p>
+            </li>
+        </ul>
+    </section>
+    <section>
+        <h2>Reviews</h2>
+        <p th:if="${reviews.isEmpty()}">No reviews yet.</p>
+        <ul class="items">
+            <li th:each="review : ${reviews}">
+                <strong th:text="${review.studentName + ' · ' + review.rating + '/5'}"></strong>
+                <p th:text="${review.comment}"></p>
+            </li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>
